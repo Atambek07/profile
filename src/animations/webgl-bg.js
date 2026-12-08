@@ -151,22 +151,9 @@ export function initBackground() {
     pointerSeen = true;
   };
 
-  const requestGyro = () => {
-    if (typeof DeviceOrientationEvent !== 'undefined'
-      && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      DeviceOrientationEvent.requestPermission()
-        .then((s) => { if (s === 'granted') window.addEventListener('deviceorientation', onOrient, { passive: true }); })
-        .catch(() => {});
-    } else {
-      window.addEventListener('deviceorientation', onOrient, { passive: true });
-    }
-    window.removeEventListener('touchend', requestGyro);
-    window.removeEventListener('click', requestGyro);
-  };
-  if (window.matchMedia('(pointer: coarse)').matches) {
-    window.addEventListener('touchend', requestGyro, { passive: true });
-    window.addEventListener('click', requestGyro, { passive: true });
-  }
+  // Разрешение на iOS запрашивает main.js по кнопке «Открыть»;
+  // после него события приходят всем слушателям, включая этот.
+  window.addEventListener('deviceorientation', onOrient, { passive: true });
 
   // ---- анимация ----
   const clock = new THREE.Clock();

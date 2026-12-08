@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Cyber-minimalism link-in-bio — Bento Grid + Glassmorphism + WebGL",
+  "description": "NFC-карта: страница, которая открывается при касании телефоном — 3D-карта, вопросы, предсказание, контакты",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -12,8 +12,7 @@
   "dependencies": {
     "@phosphor-icons/web": "^2.1.1",
     "gsap": "^3.12.5",
-    "three": "^0.169.0",
-    "vanilla-tilt": "^1.8.1"
+    "three": "^0.169.0"
   },
   "devDependencies": {
     "vite": "^5.4.8"

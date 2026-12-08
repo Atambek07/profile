@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#050505" />
-  <meta name="description" content="Атамбек — Software Engineer | Backend & Hardware. Self-hosted AI Agents, IoT, custom circuits." />
-  <title>Атамбек — Software Engineer</title>
+  <meta name="description" content="Ты только что коснулся моей карты. Атамбек — пишу код, паяю схемы, придумываю штуки." />
+  <meta property="og:title" content="Атамбек" />
+  <meta property="og:description" content="Ты только что коснулся моей карты." />
+  <title>Атамбек</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,107 +15,123 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-
-  <noscript><style>[data-gsap]{opacity:1 !important;transform:none !important}</style></noscript>
+  <noscript><style>.intro{display:none}.reveal{opacity:1 !important;transform:none !important}</style></noscript>
   <script type="module" src="/src/main.js"></script>
 </head>
-<body>
+<body class="is-locked">
   <canvas id="webgl-bg" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
+  <canvas id="burst" aria-hidden="true"></canvas>
+
+  <!-- ============ INTRO: первые 3 секунды ============ -->
+  <div class="intro" id="intro">
+    <div class="intro__rings" aria-hidden="true"><span></span><span></span><span></span></div>
+    <i class="ph ph-contactless-payment intro__icon" aria-hidden="true"></i>
+    <p class="intro__hello" id="hello"></p>
+    <p class="intro__title">Ты только что коснулся<br />моей карты</p>
+    <button class="intro__btn" id="open" type="button">Открыть <i class="ph ph-sparkle" aria-hidden="true"></i></button>
+  </div>
 
   <main class="stage">
-    <section class="bento" aria-label="Профиль Атамбек">
 
-      <!-- ============ PROFILE ============ -->
-      <article class="tile tile--profile col-full tilt" data-gsap>
-        <div class="avatar">
-          <span class="avatar__inner" aria-hidden="true">А</span>
-          <i class="ph-fill ph-seal-check avatar__badge" aria-hidden="true"></i>
+    <!-- ============ CARD ============ -->
+    <section class="hero" aria-label="Карта">
+      <h1 class="sr-only" data-p="name"></h1>
+      <div class="card" id="card" role="button" tabindex="0" aria-pressed="false">
+        <div class="card__inner">
+          <div class="face face--front">
+            <div class="face__row">
+              <i class="ph ph-cpu face__chip" aria-hidden="true"></i>
+              <i class="ph ph-contactless-payment face__nfc" aria-hidden="true"></i>
+            </div>
+            <span class="face__mono" data-p="monogram"></span>
+            <div class="face__row face__row--end">
+              <div>
+                <p class="face__name" data-p="name"></p>
+                <p class="face__city" data-p="city"></p>
+              </div>
+              <p class="face__ed">№&nbsp;<span data-p="edition"></span></p>
+            </div>
+            <div class="holo" aria-hidden="true"></div>
+            <div class="glare" aria-hidden="true"></div>
+          </div>
+          <div class="face face--back">
+            <p class="face__label" data-p="moment.label"></p>
+            <div class="moment">
+              <p class="moment__date" id="m-date"></p>
+              <p class="moment__time" id="m-time"></p>
+            </div>
+            <div class="face__row face__row--end">
+              <p class="moment__note" data-p="moment.note"></p>
+              <p class="face__ed" data-p="city"></p>
+            </div>
+            <div class="holo" aria-hidden="true"></div>
+          </div>
         </div>
-        <h1 class="name">Атамбек</h1>
-        <p class="status">
-          <span id="typewriter" aria-label="Software Engineer | Backend &amp; Hardware"></span>
-          <span class="status__caret" aria-hidden="true"></span>
-        </p>
-      </article>
-
-      <!-- ============ STACK ============ -->
-      <article class="tile tile--stack col-full tilt" data-gsap>
-        <header class="tile__head">
-          <i class="ph ph-circuitry tile__icon" aria-hidden="true"></i>
-          <h2 class="tile__title">Tech Stack</h2>
-        </header>
-        <div class="badges">
-          <span class="badge"><i class="ph ph-coffee ic-java"></i>Java</span>
-          <span class="badge"><i class="ph ph-plus-square ic-cpp"></i>C++</span>
-          <span class="badge"><i class="ph ph-flask ic-py"></i>Python · aiogram</span>
-          <span class="badge"><i class="ph ph-terminal-window ic-linux"></i>Linux</span>
-          <span class="badge"><i class="ph ph-hard-drives ic-ubuntu"></i>Ubuntu</span>
-          <span class="badge"><i class="ph ph-fediverse-logo ic-fedora"></i>Fedora</span>
-        </div>
-      </article>
-
-      <!-- ============ INFRASTRUCTURE ============ -->
-      <article class="tile tile--infra tilt" data-gsap>
-        <header class="tile__head">
-          <i class="ph ph-stack tile__icon" aria-hidden="true"></i>
-          <h2 class="tile__title">Infrastructure</h2>
-        </header>
-        <p class="tile__lead">Self-hosted<br /><span class="grad">AI&nbsp;Agents</span></p>
-        <div class="host-status" role="status">
-          <span class="dot" aria-hidden="true"></span>
-          Oracle Cloud VPS — Online
-        </div>
-      </article>
-
-      <!-- ============ HARDWARE ============ -->
-      <article class="tile tile--hw tilt" data-gsap>
-        <header class="tile__head">
-          <i class="ph ph-cpu tile__icon tile__icon--accent" aria-hidden="true"></i>
-          <h2 class="tile__title">Hardware</h2>
-        </header>
-        <i class="ph ph-circuitry tile__mega" aria-hidden="true"></i>
-        <ul class="hw-list">
-          <li>IoT</li>
-          <li>Raspberry&nbsp;Pi</li>
-          <li>Custom&nbsp;Circuits</li>
-        </ul>
-      </article>
-
-      <!-- ============ SOCIALS ============ -->
-      <a class="tile tile--social tilt magnetic" data-gsap
-         href="https://instagram.com/kurbanbekovich1" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <i class="ph ph-instagram-logo social__icon ic-ig" aria-hidden="true"></i>
-        <span class="social__label">Instagram</span>
-        <i class="ph ph-arrow-up-right social__arrow" aria-hidden="true"></i>
-      </a>
-
-      <a class="tile tile--social tilt magnetic" data-gsap
-         href="https://t.me/kurbanbekovich0" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-        <i class="ph ph-telegram-logo social__icon ic-tg" aria-hidden="true"></i>
-        <span class="social__label">Telegram</span>
-        <i class="ph ph-arrow-up-right social__arrow" aria-hidden="true"></i>
-      </a>
-
-      <a class="tile tile--social tilt magnetic" data-gsap
-         href="https://wa.me/996500577509" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-        <i class="ph ph-whatsapp-logo social__icon ic-wa" aria-hidden="true"></i>
-        <span class="social__label">WhatsApp</span>
-        <i class="ph ph-arrow-up-right social__arrow" aria-hidden="true"></i>
-      </a>
-
-      <a class="tile tile--social tilt magnetic" data-gsap
-         href="https://github.com/Atambek07" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <i class="ph ph-github-logo social__icon ic-gh" aria-hidden="true"></i>
-        <span class="social__label">GitHub</span>
-        <i class="ph ph-arrow-up-right social__arrow" aria-hidden="true"></i>
-      </a>
-
+      </div>
+      <p class="hint"><i class="ph ph-hand-tap" aria-hidden="true"></i> Нажми на карту · наклони телефон</p>
+      <p class="tagline" data-p="tagline"></p>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
     </section>
 
-    <footer class="stage__foot" data-gsap-fade>
-      © <span id="year"></span> Atambek&nbsp;&nbsp;·&nbsp;&nbsp;WebGL&nbsp;Craft
-    </footer>
+    <!-- ============ ABOUT ============ -->
+    <section class="block">
+      <p class="kicker">01 · Кто я</p>
+      <p class="about" id="about"></p>
+    </section>
+
+    <!-- ============ QUESTIONS ============ -->
+    <section class="block reveal">
+      <p class="kicker">02 · Вопрос</p>
+      <h2 class="h2">С чего начнём разговор?</h2>
+      <p class="sub">Вытяни карту и задай этот вопрос мне. Или ответь сам(а)</p>
+      <div class="deck" aria-live="polite">
+        <span class="deck__shadow" aria-hidden="true"></span>
+        <span class="deck__shadow" aria-hidden="true"></span>
+        <div class="deck__card" id="q-card">
+          <i class="ph ph-chat-circle-dots deck__icon" aria-hidden="true"></i>
+          <p class="deck__text" id="q-text">Нажми «Вытянуть карту»</p>
+          <span class="deck__num" id="q-num"></span>
+        </div>
+      </div>
+      <button class="draw" id="q-draw" type="button"><i class="ph ph-shuffle" aria-hidden="true"></i> Вытянуть карту</button>
+    </section>
+
+    <!-- ============ FORTUNE ============ -->
+    <section class="block reveal">
+      <p class="kicker">03 · Предсказание</p>
+      <h2 class="h2">Это выпало именно тебе</h2>
+      <p class="sub">У каждого, кто коснулся карты, оно своё</p>
+      <div class="scratch" id="scratch">
+        <div class="scratch__prize">
+          <i class="ph ph-star-four scratch__star" aria-hidden="true"></i>
+          <p class="scratch__title" id="fortune"></p>
+        </div>
+        <canvas class="scratch__cover" id="scratch-cover" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="block reveal">
+      <p class="kicker">04 · Давай на связи</p>
+      <a class="cta" id="tg" target="_blank" rel="noopener noreferrer">
+        <i class="ph-fill ph-telegram-logo" aria-hidden="true"></i> Написать в Telegram
+      </a>
+      <div class="links">
+        <a class="link" id="wa" target="_blank" rel="noopener noreferrer"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp</a>
+        <a class="link" id="ig" target="_blank" rel="noopener noreferrer"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram</a>      </div>
+      <p class="note">Instagram закрытый, но запрос приму 😉</p>
+    </section>
+
+    <!-- ============ SALES ============ -->
+    <section class="block sales reveal">
+      <i class="ph ph-contactless-payment sales__icon" aria-hidden="true"></i>
+      <h2 class="h2" data-p="sales.title"></h2>
+      <p class="sub" data-p="sales.text"></p>
+      <a class="sales__btn" id="order" target="_blank" rel="noopener noreferrer">Заказать карту <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+    </section>
+
+    <footer class="foot">© <span id="year"></span> · NFC card № <span data-p="edition"></span></footer>
   </main>
 </body>
 </html>
